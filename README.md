@@ -28,6 +28,25 @@
 
 Authenticatie gaat via een headless OAuth2 flow — geen browser nodig.
 
+## Geen officiële koppeling
+
+`parro` is een eigen project en heeft niets met Parro of ParnaSys te maken. Het gebruikt dezelfde inlogroute en API als de Parro-app. Die API is niet bedoeld voor externe toepassingen. ParnaSys heeft laten weten dat ze deze manier van koppelen niet wenselijk vinden en dat ze het technisch lastiger gaan maken. Reken er dus op dat `parro` op een gegeven moment niet meer werkt.
+
+Alles draait op je eigen computer, met je eigen account. Er zit geen server tussen en er gaat niets naar mij of naar anderen.
+
+### Gegevens van anderen
+
+Wat je via Parro binnenkrijgt, gaat niet alleen over jou. Berichten bevatten namen van leerkrachten, andere ouders en kinderen, en bijlages zijn vaak foto's van kinderen. Die mensen hebben er niet voor gekozen dat hun gegevens buiten Parro terechtkomen. Gebruik `parro` dus zoals je de app gebruikt: om zelf te lezen. Zet de uitvoer niet op een server, in een gedeelde chat of in een externe dienst, en bewaar niet meer dan je nodig hebt. Wat jij met die gegevens doet, is jouw verantwoordelijkheid.
+
+### Wat er op je computer blijft staan
+
+| Bestand | Inhoud | Opruimen |
+|---|---|---|
+| `~/.config/parro/tokens.json` | Inlogtokens (mode `0600`) | `parro logout` |
+| `~/.config/parro/.env` | Gebruikersnaam en wachtwoord, alleen na `parro login --store` (mode `0600`) | Zelf verwijderen |
+| `~/.config/parro/.last_attachments` | Links naar de bijlages uit de laatste `parro announcements` | Zelf verwijderen |
+| `$TMPDIR/parro-<bestandsnaam>` | Bijlages die je met `parro open` hebt geopend | Zelf verwijderen, of wachten tot je systeem de tijdelijke map opruimt |
+
 ## Installatie
 
 ```bash
